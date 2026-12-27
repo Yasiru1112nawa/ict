@@ -1,0 +1,19 @@
+<!doctype html><html lang="si"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICT Tools</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:auto;padding:16px;line-height:1.6}input,select,button{font-size:16px;padding:6px;margin:3px}td,th{border:1px solid #999;padding:4px 14px;text-align:center}pre{background:#eee;color:#111;padding:8px;overflow:auto}</style>
+<a href="index.html">← ආපසු</a>
+<h2>Number converter</h2><input id="n" value="13"><select id="b"><option>10</option><option>2</option><option>8</option><option>16</option></select><p id="o"></p>
+<h2>Logic gate / truth table</h2><select id="g"></select><table id="t"></table>
+<h2>Python අභ්‍යාස</h2><div id="p"></div>
+<script>
+function conv(){const base=+b.value,s=n.value.trim().toUpperCase(),ok=s&&[...s].every(c=>{const d="0123456789ABCDEF".indexOf(c);return d>=0&&d<base});
+if(!ok){o.textContent="වලංගු අංකයක් ඇතුළත් කරන්න";return}const v=parseInt(s,base);o.textContent=[2,8,10,16].map(r=>"Base "+r+": "+v.toString(r).toUpperCase()).join(" | ")}
+n.oninput=b.onchange=conv;conv();
+const G={AND:(a,c)=>a&c,OR:(a,c)=>a|c,NAND:(a,c)=>1-(a&c),NOR:(a,c)=>1-(a|c),XOR:(a,c)=>a^c,XNOR:(a,c)=>1-(a^c),NOT:a=>1-a};
+for(const k in G)g.add(new Option(k));
+function table(){const one=g.value=="NOT",rows=one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];t.innerHTML="<tr><th>A</th>"+(one?"":"<th>B</th>")+"<th>Output</th></tr>"+rows.map(r=>"<tr><td>"+r.join("</td><td>")+"</td><td>"+G[g.value](...r)+"</td></tr>").join("")}
+g.onchange=table;table();
+[["1 සිට 10 දක්වා එකතුව ලබාගන්න.","print(sum(range(1, 11)))"],
+["අංකයක් ඉරට්ටේද ඔත්තේද කියන්න.","x = int(input())\nif x % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")"],
+["List එකක විශාලතම අගය max() නැතිව සොයන්න.","a = [4, 9, 2]\nm = a[0]\nfor v in a:\n    if v > m:\n        m = v\nprint(m)"],
+["Factorial ශ්‍රිතයක් ලියන්න.","def fact(n):\n    r = 1\n    for i in range(2, n + 1):\n        r *= i\n    return r"]].forEach(([q,c])=>{const d=document.createElement("details"),s=document.createElement("summary"),x=document.createElement("pre");s.textContent=q+" (පිළිතුර බලන්න)";x.textContent=c;d.append(s,x);p.append(d)})
+</script></html>
